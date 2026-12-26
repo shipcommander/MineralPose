@@ -6,7 +6,7 @@
 
 Kaiqiang Zhang · Chengwu Xu · Xinming Wu · Haitao Xue · Huan Fan
 
-[**Explore the interactive demo**](https://shipcommander.github.io/MineralPose/)　·　[**中文网页**](https://shipcommander.github.io/MineralPose/?lang=zh)　·　[InsightCore](http://www.insightcore.cn:33770/)
+[**Explore the interactive demo**](https://shipcommander.github.io/MineralPose/)　·　[**中文网页**](https://shipcommander.github.io/MineralPose/?lang=zh)　·　[InsightCore](https://www.insightcore.cn/)
 
 </div>
 
