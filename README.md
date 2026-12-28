@@ -1,19 +1,5 @@
-<div align="center">
+[![MineralPose overview showing grain instance segmentation, the model architecture, and the Mineral-Inst data flywheel](assets/overview.png)](https://shipcommander.github.io/MineralPose/)
 
-# MineralPose
+## Abstract
 
-**Scaling Data for Generalizable Grain Analysis in Rock Thin Sections**
-
-Kaiqiang Zhang · Chengwu Xu · Xinming Wu · Haitao Xue · Huan Fan
-
-[**View the project**](https://shipcommander.github.io/MineralPose/)　·　[**中文网页**](https://shipcommander.github.io/MineralPose/?lang=zh)　·　[InsightCore](https://www.insightcore.cn/)
-
-</div>
-
-MineralPose separates individual mineral grains in rock thin sections and refines their boundaries for grain size and shape analysis. [Explore 18 thin sections](https://shipcommander.github.io/MineralPose/#compare) to see the original images and predicted masks.
-
-<p align="center">
-  <a href="https://shipcommander.github.io/MineralPose/#compare"><img src="https://shipcommander.github.io/MineralPose/assets/fields/he8.gif" alt="MineralPose reveals the boundaries of 925 predicted grains in a He 8 sandstone thin section" width="600"></a>
-</p>
-
-*He 8 sandstone, Ordos Basin. MineralPose predicted 925 grains in this field of view. Micrograph by [Shi et al. (2020)](https://doi.org/10.11922/sciencedb.j00001.00060), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with animated segmentation masks added.*
+Grain size analysis of rock thin sections helps reconstruct sediment transport and depositional environments and assess reservoir properties. Automated analysis depends on identifying individual grains and measuring their geometry accurately. Although geoscientists have acquired large collections of thin-section images, the cost of manual annotation and the lack of systematic data management limit their use in training models that generalize across regions. We developed a four-stage data flywheel that integrates model-assisted annotation, few-shot domain adaptation, manual correction, and the return of corrected examples to the training set. Each model update helps annotators process the next batch of images. Through this workflow, we developed MineralPose, a lightweight instance segmentation model designed for accurate grain delineation and efficient iteration, and built Mineral-Inst, a dataset of 48,000 thin-section images and 8.267 million grain masks spanning multiple lithologies. Across 13 held-out sources, increasing the training set tenfold improved mean mask average precision by 12.34 percentage points, about 2.4 times the gain from a 23-fold increase in model parameters at the same number of training epochs. The smallest model trained on 5,000 images outperformed the largest model trained on 1,000 images on every source. Increasing the training set also improved performance across four segmentation architectures. The resulting grain masks support quantitative analysis of grain size distributions, sorting, shape, and orientation. These results highlight the value of systematically collecting and reusing diverse geological data to improve generalization across regions.
