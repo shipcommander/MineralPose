@@ -1,3 +1,5 @@
+# MineralPose: Scaling Data for Generalizable Grain Analysis in Rock Thin Sections
+
 [![MineralPose overview showing grain instance segmentation, the model architecture, and the Mineral-Inst data flywheel](assets/overview.png)](https://shipcommander.github.io/MineralPose/)
 
 ## Abstract
