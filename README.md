@@ -1,5 +1,9 @@
 # MineralPose: Scaling Data for Generalizable Grain Analysis in Rock Thin Sections
 
+<p align="center">
+  <a href="https://shipcommander.github.io/MineralPose/">View the project</a> &nbsp; · &nbsp; <a href="https://shipcommander.github.io/MineralPose/?lang=zh">中文网页</a> &nbsp; · &nbsp; <a href="https://www.insightcore.cn/">InsightCore</a>
+</p>
+
 [![MineralPose overview showing grain instance segmentation, the model architecture, and the Mineral-Inst data flywheel](assets/overview.png)](https://shipcommander.github.io/MineralPose/)
 
 ## Abstract
