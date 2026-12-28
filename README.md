@@ -2,7 +2,7 @@
 
 # MineralPose
 
-**Generalizing Grain Size Analysis in Thin Sections with More Training Data**
+**Scaling Data for Generalizable Grain Analysis in Rock Thin Sections**
 
 Kaiqiang Zhang · Chengwu Xu · Xinming Wu · Haitao Xue · Huan Fan
 
