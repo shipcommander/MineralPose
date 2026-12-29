@@ -8,40 +8,48 @@
   @keyframes reveal-grains{from{clip-path:inset(0 88% 0 0)}58%,to{clip-path:inset(0)}}
   @keyframes mask-edge{from{transform:translateX(-88%)}58%{transform:translateX(0);opacity:1}58.1%,to{transform:translateX(0);opacity:0}}
 }
-#benchmark{container-type:inline-size;margin:0 0 32px;scroll-margin-top:24px}
+#results{--link:#191919}
+#results :focus-visible{outline-color:#444}
+.bench{container-type:inline-size;margin:0 0 34px;scroll-margin-top:24px;color:#191919}
 .bench-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px}
-.bench-heading h3{font-size:17px;line-height:1.35;margin:0}
-.bench-heading a{font-size:14px;white-space:nowrap}
+.bench-heading h3{text-wrap:balance;font-size:17px;line-height:1.35;margin:0}
+.bench-heading a{font-size:14px;white-space:nowrap;color:#505050}
+.bench-heading a:hover{color:#111}
 .bench-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-#benchmark table{width:100%;border-spacing:0;border-block:1.2px solid #24272c;white-space:nowrap;text-align:center;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
-#benchmark :is(td,th){padding:6px 9px}
-#benchmark :is(th[scope=row],.model-col){text-align:left;background:#fff}
-#benchmark thead tr:first-child th:not([rowspan]){border-bottom:1px solid #d2d7de;font-weight:400;padding-block:4px}
-#benchmark thead tr:last-child th,#benchmark thead [rowspan]{border-bottom:1px solid #9da5b1}
-#benchmark tbody+tbody tr:first-child>*{border-top:1px solid #9da5b1}
-#benchmark sub{font-size:.75em;line-height:0}
-#benchmark tbody th{font-weight:400}
-#benchmark .ours th{font-weight:700}
-#benchmark .ours span{font-weight:400}
-#benchmark .ours,#benchmark .ours th{background:#eef5ff}
-#benchmark td:has(strong){background:#dceaff}
-#benchmark .bench-note{max-width:none;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
-#benchmark .scroll-hint{display:none}
+.bench table{width:100%;border-spacing:0;border-block:1px solid #222;white-space:nowrap;text-align:center;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.bench :is(td,th){padding:6px 9px}
+.bench :is(th[scope=row],.model-col,.source-col){text-align:left;background:#fff}
+.bench thead tr:first-child th:not([rowspan]){border-bottom:1px solid #d5d5d5;font-weight:400;padding-block:4px}
+.bench thead tr:last-child th,.bench thead [rowspan]{border-bottom:1px solid #999}
+.bench tbody+tbody tr:first-child>*,.bench tfoot tr>*{border-top:1px solid #999}
+.bench sub{font-size:.75em;line-height:0}
+.bench tbody th{font-weight:400}
+.bench .ours th,.bench :is(tfoot,strong){font-weight:700}
+.bench .ours span{font-weight:400}
+.bench .bench-note{max-width:none;margin:10px 0 0;font-size:14px;line-height:1.5;color:#626262}
+.bench .scroll-hint{display:none}
+#scaling-table table{min-width:760px}
+#scaling-table :is(td,th){padding-inline:7px}
 @media(max-width:940px){
-  #benchmark :is(td,th){padding:6px 7px}
-  #benchmark table{font-size:14px}
+  .bench :is(td,th){padding:6px 7px}
+  .bench table{font-size:14px}
 }
 @media(max-width:820px){
   #benchmark table{min-width:645px}
-  #benchmark .ours span{display:none}
+  .bench .ours span{display:none}
   .bench-heading h3{font-size:16px}
 }
+@container (width < 760px){
+  #scaling-table :is(th[scope=row],.source-col){position:sticky;left:0;z-index:1;box-shadow:1px 0 #ddd;white-space:normal;width:clamp(112px,35cqi,185px);line-height:1.25;text-wrap:balance}
+  #scaling-table thead [rowspan]:nth-child(2){width:40px}
+  #scaling-table .scroll-hint{display:block}
+}
 @container (width < 645px){
-  #benchmark :is(th[scope=row],.model-col){position:sticky;left:0;z-index:1;box-shadow:1px 0 #d6dfea}
+  #benchmark :is(th[scope=row],.model-col){position:sticky;left:0;z-index:1;box-shadow:1px 0 #ddd}
   #benchmark .model-col{width:1%}
   #benchmark thead [rowspan]:nth-child(2){width:64px}
   #benchmark thead [rowspan] span{display:block}
-  #benchmark th[scope=colgroup]{font-size:13px;text-align:left}
+  .bench th[scope=colgroup]{font-size:13px;text-align:left}
   #benchmark .scroll-hint{display:block}
 }
 #bibtex{scroll-margin-top:calc(var(--byline,0px) + 24px)}
@@ -54,7 +62,49 @@
 #copy-status:not(:empty){padding:0 18px 14px;color:var(--muted);font-size:14px}
 @media(max-width:665px){.citation-box pre{padding:48px 14px 15px;font-size:13px;line-height:1.6}}
 </style></head><body><svg aria-hidden=true class=symbols xmlns=http://www.w3.org/2000/svg><symbol viewbox="0 0 24 24" id=doc><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></symbol><symbol viewbox="0 0 24 24" id=archive><rect height=5 rx=1 width=20 x=2 y=3 /><path d="M4 8v11q0 2 2 2h12q2 0 2-2V8M9 12h6"/></symbol><symbol viewbox="0 0 16 16" id=code><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86a7.65 7.65 0 0 1 2.2.3c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" fill=currentColor fill-rule=evenodd stroke=none /></symbol><symbol viewbox="0 0 24 24" id=globe><circle cx=12 cy=12 r=10 /><ellipse cx=12 cy=12 rx=4.6 ry=10 /><path d="M2 12h20"/></symbol><symbol viewbox="0 0 24 24" id=arrow><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol viewbox="0 0 24 24" id=next><path d="m9 5 7 7-7 7"/></symbol><symbol viewbox="0 0 24 24" id=expand-icon><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol></svg><div aria-hidden=true class=wash></div><section aria-label="MineralPose segmentation gallery" class=landing id=compare><div class=masthead><div class=site-controls><button aria-label=切换到中文 id=language lang=zh-CN type=button><svg><use href=#globe /></svg><span>中文</span></button></div><header class=intro><h1><strong class=brand>MineralPose</strong> <span lang=en>Scaling Data for Generalizable Grain Analysis in Rock Thin Sections</span><span lang=zh-CN>面向岩石薄片通用颗粒分析的数据规模化研究</span></h1><div class=authors><span><span data-zh=张凯强>Kaiqiang Zhang</span><sup>1</sup></span><span><span data-zh=许承武>Chengwu Xu</span><sup>2</sup></span><span><span data-zh=伍新明>Xinming Wu</span><sup>3</sup></span><span><span data-zh=薛海涛>Haitao Xue</span><sup>1</sup></span><span><span data-zh=范欢>Huan Fan</span><sup>4</sup></span></div><div class=affiliations><span><sup>1</sup><span data-zh=中国石油大学（华东）>China University of Petroleum (East China)</span></span><span><sup>2</sup><span data-zh=东北石油大学>Northeast Petroleum University</span></span><span><sup>3</sup><span data-zh=中国科学技术大学>University of Science and Technology of China</span></span><span><sup>4</sup><span data-zh=中海石油（中国）有限公司海南分公司>Hainan Branch, CNOOC China Limited</span></span></div></header><nav aria-label=Resources class=links><a id=paper-pdf href=https://arxiv.org/pdf/2612.44977 target=_blank rel="noopener noreferrer"><svg aria-hidden=true><use href=#doc /></svg><span data-zh=论文>Paper</span></a><a id=paper-arxiv href=https://arxiv.org/abs/2612.44977 target=_blank rel="noopener noreferrer"><svg aria-hidden=true><use href=#archive /></svg>arXiv</a><a rel="noopener noreferrer" href=https://github.com/shipcommander/MineralPose target=_blank><svg><use href=#code /></svg>GitHub</a><a rel="noopener noreferrer" href=https://www.insightcore.cn/ target=_blank><svg><use href=#globe /></svg>Web</a></nav></div><div class=rail><div aria-label="Thin sections" id=deck role=group></div><noscript><img alt="MineralPose segmentation of 925 mineral grains" src=assets/fields/he8.gif style=max-width:68vw></noscript></div><a aria-label="Go to paper" href=#paper id=down><svg viewbox="0 0 32 32" aria-hidden=true><path d="m6 11 10 10 10-10"/></svg></a><output aria-live=polite class=sr id=field></output></section><main id=paper><article><section id=abstract><h2 data-zh=摘要>Abstract</h2><p data-zh="地质领域长期积累了大量岩心薄片图像，但逐颗勾画边界成本高昂，许多图像尚未得到充分利用。我们将模型辅助标注、少样本跨域适配、人工校正和增量数据回流相结合，利用不断增加的样本更新 MineralPose，再用更新后的模型辅助下一轮标注。由此建成的多岩性数据集 Mineral-Inst 包含 4.8 万张薄片图像和 826.7 万个颗粒掩码。">Geologists have collected vast numbers of thin-section images, but tracing individual grains by hand limits how many of these images can be used for training. We developed MineralPose to segment grains and assist annotation. Each round of expert correction adds training examples for the next model, including examples from new geological settings. This process produced Mineral-Inst, a collection of 48,000 thin-section images and 8.267 million grain masks across diverse rock types.</p><p data-zh="在 13 个未见数据源上，训练轮数相同时，训练图像数量扩大至 10 倍带来的平均掩码 AP 增益，约为模型参数量扩大至 23 倍所获增益的 2.4 倍。用 5,000 张图像训练的最小规格模型在全部 13 个来源上的表现均超过了用 1,000 张图像训练的最大规格模型。">Across 13 held-out sources, increasing the training set tenfold yielded 2.4 times the mean mask AP gain of increasing the parameter count roughly 23-fold with 100 epochs per run. The smallest model trained on 5,000 images outperformed the largest model trained on 1,000 images on all 13 sources.</p></section><section id=method><h2 data-zh="MineralPose 总体框架">MineralPose Framework</h2><p data-zh="薄片保留了颗粒的原始堆积关系。MineralPose 先用 YOLO-seg 定位颗粒，再由 Refiner 在原图上精修边界。遇到新工区时，用少量校正样本通过 CoLoRA 适配粗分割网络。">Thin sections preserve the arrangement of grains in the rock. YOLO-seg locates each grain, and Refiner traces its boundary at the original resolution. For a new region, CoLoRA adapts the coarse network using a few corrected images.</p><figure><a class=plate href=assets/overview.png rel=noopener target=_blank><img alt="Grain size analysis, the MineralPose model and the Mineral-Inst data flywheel" height=538 loading=lazy src=assets/overview.png width=1378></a></figure><details class=arch><summary data-zh=查看模型结构>Model architecture</summary><figure><a class=plate href=assets/architecture.png rel=noopener target=_blank><img alt="MineralPose pipeline and Refiner" height=675 loading=lazy src=assets/architecture.png width=1379></a></figure></details></section><section id=results><h2 data-zh=实验结果>Results</h2>
-<div id="benchmark">
+<div class="bench" id="scaling-table">
+<div class="bench-heading">
+<h3 id="scaling-title" data-zh="13 个独立数据源上的掩码 AP（%）">Mask AP (%) across 13 held-out sources</h3>
+<a href="https://arxiv.org/html/2612.44977v1#S4.T1" target="_blank" rel="noopener noreferrer"><span data-zh="论文表 1">Table 1</span> <span aria-hidden="true">↗</span></a>
+</div>
+<div class="bench-scroll" tabindex="0" role="region" aria-labelledby="scaling-title">
+<table aria-labelledby="scaling-title" aria-describedby="scaling-note">
+<colgroup span="2"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
+<thead>
+<tr>
+<th class="source-col" rowspan="2" scope="col" data-zh="数据源">Data source</th>
+<th rowspan="2" scope="col"><i>n</i></th>
+<th colspan="4" scope="colgroup" data-zh="模型规模（1k 张图像）">Model size (1k images)</th>
+<th colspan="4" scope="colgroup" data-zh="数据规模（N 模型）">Training set size (N model)</th>
+</tr>
+<tr>
+<th scope="col">N·1k</th><th scope="col">S·1k</th><th scope="col">L·1k</th><th scope="col">X·1k</th>
+<th scope="col">N·2k</th><th scope="col">N·3k</th><th scope="col">N·5k</th><th scope="col">N·10k</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row" data-zh="雅鲁藏布江">Yarlung Tsangpo</th><td>50</td><td>21.01</td><td>25.41</td><td>30.09</td><td>30.77</td><td>31.20</td><td>36.62</td><td>42.72</td><td><strong>45.97</strong></td></tr>
+<tr><th scope="row" data-zh="四川灯影组">Dengying, Sichuan</th><td>50</td><td>30.13</td><td>35.11</td><td>36.97</td><td>38.51</td><td>38.08</td><td>40.76</td><td>44.34</td><td><strong>46.79</strong></td></tr>
+<tr><th scope="row" data-zh="中扬子">Middle Yangtze</th><td>99</td><td>22.00</td><td>23.90</td><td>24.11</td><td>25.41</td><td>26.30</td><td>29.78</td><td>33.74</td><td><strong>36.91</strong></td></tr>
+<tr><th scope="row" data-zh="飞仙关组">Feixianguan Fm.</th><td>50</td><td>24.24</td><td>28.71</td><td>28.38</td><td>28.40</td><td>30.87</td><td>33.34</td><td>35.13</td><td><strong>38.93</strong></td></tr>
+<tr><th scope="row" data-zh="晚奥陶世碳酸盐岩">Late Ordovician carbonates</th><td>50</td><td>6.46</td><td>10.56</td><td>11.55</td><td>12.63</td><td>12.72</td><td>15.67</td><td>19.19</td><td><strong>21.05</strong></td></tr>
+<tr><th scope="row" data-zh="中国西南">Southwest China</th><td>125</td><td>19.04</td><td>24.05</td><td>24.07</td><td>25.41</td><td>24.91</td><td>28.24</td><td>29.95</td><td><strong>33.17</strong></td></tr>
+<tr><th scope="row" data-zh="观雾山组">Guanwushan Fm.</th><td>50</td><td>15.21</td><td>17.47</td><td>20.18</td><td>20.72</td><td>19.10</td><td>22.19</td><td>27.06</td><td><strong>29.14</strong></td></tr>
+<tr><th scope="row" data-zh="拉萨地体碎屑岩">Lhasa terrane clastics</th><td>50</td><td>19.77</td><td>23.94</td><td>24.69</td><td>25.37</td><td>24.52</td><td>27.23</td><td>30.12</td><td><strong>31.76</strong></td></tr>
+<tr><th scope="row" data-zh="藏南碳酸盐岩">Southern Tibet carbonates</th><td>50</td><td>9.46</td><td>13.13</td><td>14.01</td><td>14.81</td><td>14.11</td><td>15.88</td><td>16.53</td><td><strong>18.23</strong></td></tr>
+<tr><th scope="row" data-zh="华北太原组">Taiyuan Fm., North China</th><td>32</td><td>12.62</td><td>13.98</td><td>15.26</td><td>15.23</td><td>15.17</td><td>17.69</td><td>18.33</td><td><strong>21.26</strong></td></tr>
+<tr><th scope="row" data-zh="雷口坡组">Leikoupo Fm.</th><td>50</td><td>7.37</td><td>10.17</td><td>11.25</td><td>11.45</td><td>9.66</td><td>11.10</td><td>14.52</td><td><strong>15.43</strong></td></tr>
+<tr><th scope="row" data-zh="特提斯喜马拉雅侏罗系">Jurassic, Tethys Himalaya</th><td>50</td><td>8.27</td><td>11.52</td><td>12.57</td><td>12.51</td><td>10.52</td><td>13.41</td><td>14.71</td><td><strong>15.52</strong></td></tr>
+<tr><th scope="row" data-zh="西藏郎山组">Langshan Fm., Tibet</th><td>7</td><td>5.87</td><td>6.16</td><td>6.47</td><td>6.70</td><td>5.40</td><td>5.85</td><td>7.02</td><td><strong>7.73</strong></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row" data-zh="非加权平均值">Unweighted mean</th><td>713</td><td>15.50</td><td>18.78</td><td>19.97</td><td>20.61</td><td>20.20</td><td>22.91</td><td>25.64</td><td>27.84</td></tr>
+</tfoot>
+</table>
+</div>
+<p class="bench-note" id="scaling-note"><span data-zh="n 为各数据源的测试图像数，共 713 张。N·1k 表示用 1,000 张图像训练的 N 模型。各数据源等权计算平均 AP。">n is the test image count per source. N·1k denotes model N trained on 1,000 images. The mean weights all sources equally.</span> <span class="scroll-hint" data-zh="左右滑动查看全部指标。">Scroll horizontally to see all metrics.</span></p>
+</div>
+<div class="bench" id="benchmark">
 <div class="bench-heading">
 <h3 id="benchmark-title" data-zh="颗粒实例分割">Grain instance segmentation</h3>
 <a href="https://arxiv.org/html/2612.44977v1#S4.T2" target="_blank" rel="noopener noreferrer"><span data-zh="论文表 2">Table 2</span> <span aria-hidden="true">↗</span></a>
